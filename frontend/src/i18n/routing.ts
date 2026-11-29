@@ -16,6 +16,8 @@ const PATH_PAIRS: PathPair[] = [
   { en: '/subtitle-generator', es: '/es/generador-de-subtitulos' },
   { en: '/guides/chatgpt-youtube-chapters', es: '/es/guias/capitulos-youtube-chatgpt' },
   { en: '/guides/add-chapters-to-youtube', es: '/es/guias/agregar-capitulos-youtube' },
+  { en: '/guides/youtube-chapters-not-showing', es: '/es/guias/capitulos-youtube-no-aparecen' },
+  { en: '/youtube-chapters-checker', es: '/es/verificador-capitulos-youtube' },
   { en: '/about', es: '/es/acerca-de' },
   { en: '/privacy', es: '/es/privacidad' },
   { en: '/terms', es: '/es/terminos' },

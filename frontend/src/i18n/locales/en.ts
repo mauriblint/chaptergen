@@ -46,13 +46,15 @@ export default {
     footer: {
       tagline: 'AI YouTube chapter generator for videos and podcasts. Upload the file, get timestamps in YouTube format.',
       productHeading: 'Product',
-      youtubeChapters: 'YouTube Chapters',
+      youtubeChapters: 'YouTube Chapter Generator',
+      chaptersChecker: 'Chapters Checker (free)',
       podcastChapters: 'Podcast Chapters',
       videoToText: 'Video to Text',
       subtitleGenerator: 'Subtitle Generator',
       guidesHeading: 'Guides',
       guideAddChapters: 'Add chapters to YouTube',
       guideChatgpt: 'ChatGPT and YouTube chapters',
+      guideNotShowing: 'YouTube chapters not showing',
       companyHeading: 'Company',
       about: 'About',
       privacy: 'Privacy',
@@ -942,6 +944,10 @@ export default {
         'Chapters split a video into named sections on the progress bar, so viewers can jump to the part they care about. Adding them takes a list of timestamps in the description. Here is the exact format, the rules YouTube checks and what to do when they do not show up.',
       answer:
         'In YouTube Studio, open the video, paste a list of timestamps with titles into the description and save. The list has to start at 0:00, have at least three chapters in order, and each chapter has to be at least 10 seconds long. YouTube turns it into chapters on the progress bar.',
+      tool: {
+        text: 'Already have a list? Paste it in the free chapters checker to make sure YouTube will show it.',
+        link: 'Check my chapters',
+      },
       sections: [
         {
           heading: 'Step by step in YouTube Studio',
@@ -1029,6 +1035,232 @@ export default {
         },
       ],
     },
+    chaptersNotShowing: {
+      meta: {
+        title: "YouTube chapters not showing? 8 reasons and fixes {'|'} ChapterGen",
+        description:
+          'Your timestamps are in the description but YouTube shows no chapters. The 8 reasons it happens, from a missing 0:00 to channel strikes, and how to fix each one.',
+      },
+      eyebrow: 'Guide',
+      title: 'YouTube chapters not showing? Here is why',
+      updatedDate: 'November 29, 2026',
+      intro:
+        'You pasted the timestamps, saved, and the progress bar is still one long line. Almost every time the cause is a small detail in the list. Sometimes it is the channel or the type of video. These are the reasons, in the order worth checking them.',
+      answer:
+        'Usually the list breaks a YouTube rule: the first timestamp is not 0:00, there are fewer than three chapters, one is shorter than 10 seconds, the times are out of order or written with a dot (0.00). If the list is right, the cause is outside it: the change is too recent, the timestamps are in a comment instead of the description, the video is a Short, or the channel has an active strike.',
+      tool: {
+        text: 'Paste your description in the free chapters checker and it will tell you which rule fails and on which line.',
+        link: 'Check my chapters',
+      },
+      sections: [
+        {
+          heading: '1. The first timestamp is not 0:00',
+          paragraphs: [
+            'YouTube only builds chapters when the list starts at the very beginning. A first chapter at 0:05 or 0:30 is enough for YouTube to ignore the whole list. 0:00, 00:00 and 0:00:00 all work.',
+          ],
+          example: '0:00 Intro\n1:24 Why chapters matter\n4:10 Setting up the project',
+          after: ['If your video starts with a cold open, still call the first chapter 0:00 and give it a name like "Intro" or "Preview".'],
+        },
+        {
+          heading: '2. Fewer than three chapters',
+          paragraphs: [
+            'Two timestamps are not enough. YouTube needs at least three, counting the one at 0:00. A short video with only two topics can still have three chapters: an intro, the two topics, or a closing section.',
+          ],
+        },
+        {
+          heading: '3. A chapter shorter than 10 seconds',
+          paragraphs: [
+            'Every chapter has to last at least 10 seconds, and that includes the last one: from its timestamp to the end of the video. A typo such as 1:20 followed by 1:25 creates a 5 second chapter and turns off every chapter in the video.',
+          ],
+        },
+        {
+          heading: '4. Timestamps out of order or badly written',
+          bullets: [
+            'The times have to go up: 0:00, 1:24, 4:10. One line out of place breaks the list.',
+            'Use colons. 0.00, 1.24 or 4,10 look like times to people, but YouTube does not read them.',
+            'Seconds always take two digits: 1:05, not 1:5.',
+            'For videos longer than an hour, add the hours: 1:02:15.',
+            'One timestamp per line. Two chapters on the same line count as one.',
+          ],
+        },
+        {
+          heading: '5. The timestamps are in a comment, not the description',
+          paragraphs: [
+            'Timestamps in a pinned comment become clickable links, but they never create chapters on the progress bar. Only the description counts. Copy the list into the description in YouTube Studio and save.',
+          ],
+        },
+        {
+          heading: '6. The change is too recent',
+          paragraphs: [
+            'Chapters can take a few minutes to appear after you save, and the app may keep showing the old version for a while. Reload the video, try a private window or another device before changing anything else.',
+          ],
+        },
+        {
+          heading: '7. The video is a Short or a live stream in progress',
+          paragraphs: [
+            'Shorts do not show chapters on the progress bar. For a live stream, add the list once the stream has ended and is saved as a regular video.',
+          ],
+        },
+        {
+          heading: '8. The channel or the video is not eligible',
+          paragraphs: ['If the list passes every rule above and chapters still do not show, YouTube may have turned them off:'],
+          bullets: [
+            'The channel has an active Community Guidelines strike. Chapters come back when the strike expires.',
+            'YouTube considers the video not suitable for all viewers.',
+          ],
+          after: ['In both cases there is nothing to change in the list itself.'],
+        },
+        {
+          heading: 'What about automatic chapters?',
+          paragraphs: [
+            'YouTube can add chapters by itself when "Allow automatic chapters" is on, but not every video gets them. Turning that option off does not hide your own chapters: a valid list in the description always takes priority over the automatic ones.',
+          ],
+        },
+        {
+          heading: 'Skip the manual list',
+          paragraphs: [
+            'Most of these problems come from writing the timestamps by hand. ChapterGen generates the list from your video or audio file: it transcribes the audio, finds where each topic starts and writes the chapters in YouTube format, starting at 0:00 and with every chapter longer than 10 seconds.',
+          ],
+        },
+      ],
+      cta: {
+        title: 'Chapters that pass every rule',
+        body: 'Upload a video or audio file and get a timestamp list that starts at 0:00 and is ready to paste.',
+        button: 'Try it free',
+      },
+      faq: [
+        {
+          question: 'Why did my chapters disappear after editing the description?',
+          answer:
+            'The edit probably broke a rule: a deleted line left fewer than three chapters, a new line went out of order, or a chapter became shorter than 10 seconds. Paste the description in the chapters checker to find the line.',
+        },
+        {
+          question: 'Do chapters work on mobile?',
+          answer: 'Yes. Chapters show in the YouTube app on Android and iPhone as well as on the web, from the same list in the description.',
+        },
+        {
+          question: 'Do I need to turn off automatic chapters to use my own?',
+          answer: 'No. Chapters in the description replace the automatic ones. The setting only matters when the description has no valid list.',
+        },
+        {
+          question: 'Can the title of a chapter be empty?',
+          answer: 'Always give every chapter a title. A timestamp with no text next to it is useless for viewers and makes the list harder to read.',
+        },
+      ],
+    },
+  },
+  checker: {
+    meta: {
+      title: "YouTube Chapters Checker: why aren't my chapters showing? {'|'} ChapterGen",
+      description:
+        'Free YouTube chapters checker. Paste your video description and see if YouTube will show the chapters: 0:00 start, at least 3 chapters, 10 second minimum, order and format.',
+    },
+    eyebrow: 'Free tool',
+    title: 'YouTube Chapters Checker',
+    intro:
+      'Paste your video description and check whether YouTube will turn the timestamps into chapters. It checks every rule YouTube applies and points to the exact line that breaks it. Nothing is uploaded: the check runs in your browser.',
+    tool: {
+      descriptionLabel: 'Video description',
+      placeholder: '0:00 Intro\n1:24 Why chapters matter\n4:10 Setting up the project\n...',
+      durationLabel: 'Video length (optional)',
+      durationHint: 'To check the last chapter, e.g. 12:40',
+      durationInvalid: 'Write it as m:ss or h:mm:ss',
+      exampleButton: 'Try an example',
+      clear: 'Clear',
+      example:
+        'In this video I set up a home studio on a small budget.\n\n0:05 Intro\n1:20 Choosing a microphone\n1:25 Mic stands and arms\n4.10 Lighting on a budget\n7:45 Acoustic panels\n6:30 Final setup tour\n\nGear list in the pinned comment.',
+    },
+    result: {
+      none: 'No timestamps found. Each chapter needs its own line starting with a time like 0:00 or 1:24.',
+      ok: 'YouTube will show these chapters.',
+      problems: 'YouTube will not show these chapters: {count} rule fails. | YouTube will not show these chapters: {count} rules fail.',
+      time: 'Time',
+      chapterTitle: 'Title',
+      length: 'Length',
+      issue: 'Check',
+      fine: 'OK',
+      stillMissing: 'Still no chapters on the video?',
+      stillMissingLink: 'Other reasons chapters do not show',
+    },
+    rules: {
+      startsAtZero: {
+        label: 'Starts at 0:00',
+        fix: 'Change the first timestamp to 0:00.',
+        explain: 'The first chapter has to start at the very beginning: 0:00, 00:00 or 0:00:00.',
+      },
+      enoughChapters: {
+        label: 'At least 3 chapters',
+        fix: 'Add chapters until there are at least three, counting 0:00.',
+        explain: 'Two timestamps are not enough. YouTube needs three or more.',
+      },
+      inOrder: {
+        label: 'Times in ascending order',
+        fix: 'Sort the lines from earliest to latest and remove repeated times.',
+        explain: 'Each timestamp has to be later than the one before, with no repeats.',
+      },
+      longEnough: {
+        label: 'Every chapter lasts 10 seconds or more',
+        fix: 'Move or remove the chapters marked below.',
+        explain: 'Including the last one, measured to the end of the video, and no timestamp past the end.',
+      },
+      formatOk: {
+        label: 'Timestamps YouTube can read',
+        fix: 'Use colons and two digit seconds: 4:10, not 4.10 or 4:1.',
+        explain: 'Colons, never dots or commas, two digit seconds, and hours for videos over an hour (1:02:15).',
+      },
+    },
+    issues: {
+      badFormat: 'Not a valid time',
+      dotted: 'Uses a dot or comma: write it with a colon',
+      noTitle: 'No title',
+      duplicate: 'Same time as another chapter',
+      outOfOrder: 'Earlier than the line before',
+      tooShort: 'Shorter than 10 seconds',
+      pastEnd: 'After the end of the video',
+    },
+    cta: {
+      title: 'Tired of writing timestamps by hand?',
+      bodyBefore: 'Use the',
+      linkText: 'ChapterGen YouTube chapter generator',
+      bodyAfter: 'to get the whole list from your video file, already in YouTube format.',
+      button: 'Generate chapters free',
+    },
+    rulesSection: {
+      heading: 'What YouTube checks before showing chapters',
+      intro: 'YouTube reads the timestamps in the description and only turns them into chapters when every one of these holds:',
+    },
+    notes: {
+      heading: 'The list is right but chapters still do not show',
+      intro: 'Some causes are outside the description, so no checker can see them:',
+      items: [
+        'The change is recent. Chapters can take a few minutes to appear after saving.',
+        'The timestamps are in a comment. Only the description creates chapters.',
+        'The video is a Short. Shorts do not show chapters.',
+        'The channel has an active Community Guidelines strike, or YouTube considers the video not suitable for all viewers.',
+      ],
+      guideLink: 'Read the full guide: YouTube chapters not showing',
+    },
+    faq: [
+      {
+        question: 'Is the chapters checker free?',
+        answer: 'Yes, with no sign-up and no limit. The check runs in your browser and the description is never sent anywhere.',
+      },
+      {
+        question: 'Can timestamps be in the middle of a line?',
+        answer:
+          'The checker reads the first timestamp on each line, wherever it is. Starting each line with the time is still the safest format, because it is the one YouTube documents.',
+      },
+      {
+        question: 'Why does the last chapter need the video length?',
+        answer:
+          'The last chapter also has to last 10 seconds, measured to the end of the video. Without the length the checker cannot measure it, so it checks every other chapter.',
+      },
+      {
+        question: 'Can the checker write the chapters for me?',
+        answer:
+          'The checker only reviews a list you already have. To generate one, upload the video or audio file to ChapterGen and get chapters with titles in YouTube format. The first 2 videos are free.',
+      },
+    ],
   },
   pages: {
     updated: 'Last updated: {date}',
