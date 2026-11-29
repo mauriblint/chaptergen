@@ -114,6 +114,38 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://chaptergen.com/youtube-chapters-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chaptergen.com/youtube-chapters-checker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chaptergen.com/es/verificador-capitulos-youtube" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chaptergen.com/youtube-chapters-checker" />
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chaptergen.com/es/verificador-capitulos-youtube</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chaptergen.com/youtube-chapters-checker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chaptergen.com/es/verificador-capitulos-youtube" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chaptergen.com/youtube-chapters-checker" />
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chaptergen.com/guides/youtube-chapters-not-showing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chaptergen.com/guides/youtube-chapters-not-showing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chaptergen.com/es/guias/capitulos-youtube-no-aparecen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chaptergen.com/guides/youtube-chapters-not-showing" />
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chaptergen.com/es/guias/capitulos-youtube-no-aparecen</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chaptergen.com/guides/youtube-chapters-not-showing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chaptergen.com/es/guias/capitulos-youtube-no-aparecen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chaptergen.com/guides/youtube-chapters-not-showing" />
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://chaptergen.com/about</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://chaptergen.com/about" />
     <xhtml:link rel="alternate" hreflang="es" href="https://chaptergen.com/es/acerca-de" />

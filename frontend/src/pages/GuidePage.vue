@@ -9,7 +9,7 @@ import { faqSchema, hreflangLinks, organizationSchema } from '../utils/schema'
 import { localizedPath, pathPair, type Locale } from '../i18n/routing'
 import type { FAQItem } from '../content/home'
 
-export type GuideKey = 'chatgpt' | 'addChapters'
+export type GuideKey = 'chatgpt' | 'addChapters' | 'chaptersNotShowing'
 
 interface GuideSection {
   heading: string
@@ -21,14 +21,15 @@ interface GuideSection {
   after?: string[]
 }
 
-/** The other guide, linked at the end of each one. */
+/** The next guide to read, linked at the end of each one. */
 const RELATED: Record<GuideKey, { key: GuideKey; path: string }> = {
   chatgpt: { key: 'addChapters', path: '/guides/add-chapters-to-youtube' },
-  addChapters: { key: 'chatgpt', path: '/guides/chatgpt-youtube-chapters' },
+  addChapters: { key: 'chaptersNotShowing', path: '/guides/youtube-chapters-not-showing' },
+  chaptersNotShowing: { key: 'addChapters', path: '/guides/add-chapters-to-youtube' },
 }
 
 const route = useRoute()
-const { t, tm, locale } = useI18n()
+const { t, te, tm, locale } = useI18n()
 
 const key = computed(() => route.meta.guide as GuideKey)
 const base = computed(() => `guides.${key.value}`)
@@ -37,6 +38,9 @@ const faqs = computed(() => tm(`${base.value}.faq`) as FAQItem[])
 const related = computed(() => RELATED[key.value])
 const relatedPath = computed(() => localizedPath(related.value.path, locale.value as Locale))
 const startPath = computed(() => `${localizedPath('/', locale.value as Locale)}#start`)
+/** Guides that point to the free chapters checker show a callout under the short answer. */
+const hasTool = computed(() => te(`${base.value}.tool.text`))
+const checkerPath = computed(() => localizedPath('/youtube-chapters-checker', locale.value as Locale))
 
 const pair = computed(() => pathPair(route.path))
 const canonical = computed(() => `${SITE_URL}${route.path}`)
@@ -68,7 +72,7 @@ useHead(
           description: t(`${base.value}.meta.description`),
           inLanguage: locale.value,
           url: canonical.value,
-          dateModified: '2026-10-19',
+          dateModified: key.value === 'chaptersNotShowing' ? '2026-11-29' : '2026-10-19',
           author: organizationSchema(),
           publisher: organizationSchema(),
           mainEntityOfPage: canonical.value,
@@ -94,6 +98,11 @@ useHead(
         <strong class="answer-label">{{ t('guides.shortAnswer') }}</strong>
         <p>{{ t(`${base}.answer`) }}</p>
       </aside>
+
+      <RouterLink v-if="hasTool" :to="checkerPath" class="tool-callout">
+        <span>{{ t(`${base}.tool.text`) }}</span>
+        <span class="tool-link">{{ t(`${base}.tool.link`) }} →</span>
+      </RouterLink>
 
       <section v-for="(section, i) in sections" :key="i" class="section">
         <h2 class="h2">{{ section.heading }}</h2>
@@ -191,6 +200,28 @@ useHead(
   font-size: 1.05rem;
   line-height: 1.65;
   color: var(--text);
+}
+
+.tool-callout {
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  transition: border-color 0.15s;
+}
+
+.tool-callout:hover {
+  border-color: var(--accent);
+}
+
+.tool-link {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
 }
 
 .section {

@@ -21,6 +21,8 @@ const pricingPath = computed(() => path('/pricing'))
 const aboutPath = computed(() => path('/about'))
 const guideChatgptPath = computed(() => path('/guides/chatgpt-youtube-chapters'))
 const guideAddChaptersPath = computed(() => path('/guides/add-chapters-to-youtube'))
+const guideNotShowingPath = computed(() => path('/guides/youtube-chapters-not-showing'))
+const checkerPath = computed(() => path('/youtube-chapters-checker'))
 const privacyPath = computed(() => path('/privacy'))
 const termsPath = computed(() => path('/terms'))
 
@@ -54,6 +56,9 @@ function localeLinkPath(target: Locale) {
           <RouterLink :to="subtitlesPath" class="footer-link">
             {{ t('common.footer.subtitleGenerator') }}
           </RouterLink>
+          <RouterLink :to="checkerPath" class="footer-link">
+            {{ t('common.footer.chaptersChecker') }}
+          </RouterLink>
           <RouterLink :to="pricingPath" class="footer-link">
             {{ t('common.nav.pricing') }}
           </RouterLink>
@@ -62,6 +67,7 @@ function localeLinkPath(target: Locale) {
         <div class="footer-col">
           <h2 class="footer-heading">{{ t('common.footer.guidesHeading') }}</h2>
           <RouterLink :to="guideAddChaptersPath" class="footer-link">{{ t('common.footer.guideAddChapters') }}</RouterLink>
+          <RouterLink :to="guideNotShowingPath" class="footer-link">{{ t('common.footer.guideNotShowing') }}</RouterLink>
           <RouterLink :to="guideChatgptPath" class="footer-link">{{ t('common.footer.guideChatgpt') }}</RouterLink>
         </div>
 

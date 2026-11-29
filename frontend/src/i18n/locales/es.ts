@@ -46,13 +46,15 @@ export default {
     footer: {
       tagline: 'Generador de capítulos de YouTube con IA para videos y podcasts. Sube el archivo y obtén marcas de tiempo en formato YouTube.',
       productHeading: 'Producto',
-      youtubeChapters: 'Capítulos de YouTube',
+      youtubeChapters: 'Generador de capítulos de YouTube',
+      chaptersChecker: 'Verificador de capítulos (gratis)',
       podcastChapters: 'Capítulos de Podcast',
       videoToText: 'Video a Texto',
       subtitleGenerator: 'Generador de Subtítulos',
       guidesHeading: 'Guías',
       guideAddChapters: 'Agregar capítulos a YouTube',
       guideChatgpt: 'ChatGPT y capítulos de YouTube',
+      guideNotShowing: 'No aparecen los capítulos',
       companyHeading: 'Empresa',
       about: 'Acerca de',
       privacy: 'Privacidad',
@@ -942,6 +944,10 @@ export default {
         'Los capítulos dividen el video en secciones con nombre sobre la barra de progreso, para que cada persona salte a la parte que le interesa. Para agregarlos alcanza con una lista de marcas de tiempo en la descripción. Este es el formato exacto, las reglas que revisa YouTube y qué hacer si no aparecen.',
       answer:
         'En YouTube Studio, abre el video, pega en la descripción una lista de marcas de tiempo con títulos y guarda. La lista tiene que empezar en 0:00, tener al menos tres capítulos en orden y cada capítulo debe durar al menos 10 segundos. YouTube la convierte en capítulos sobre la barra de progreso.',
+      tool: {
+        text: '¿Ya tienes la lista? Pégala en el verificador de capítulos gratis para asegurarte de que YouTube la muestre.',
+        link: 'Revisar mis capítulos',
+      },
       sections: [
         {
           heading: 'Paso a paso en YouTube Studio',
@@ -1029,6 +1035,232 @@ export default {
         },
       ],
     },
+    chaptersNotShowing: {
+      meta: {
+        title: "¿No aparecen los capítulos en YouTube? 8 causas y soluciones {'|'} ChapterGen",
+        description:
+          'Pusiste las marcas de tiempo en la descripción pero YouTube no muestra capítulos. Las 8 causas, desde que falte el 0:00 hasta un strike en el canal, y cómo resolver cada una.',
+      },
+      eyebrow: 'Guía',
+      title: '¿No aparecen los capítulos en YouTube? Estas son las causas',
+      updatedDate: '29 de noviembre de 2026',
+      intro:
+        'Pegaste las marcas de tiempo, guardaste y la barra de progreso sigue siendo una sola línea. Casi siempre la causa es un detalle de la lista. A veces es el canal o el tipo de video. Estas son las causas, en el orden en que conviene revisarlas.',
+      answer:
+        'Lo más común es que la lista no cumpla una regla de YouTube: la primera marca no es 0:00, hay menos de tres capítulos, alguno dura menos de 10 segundos, las marcas están desordenadas o escritas con punto (0.00). Si la lista está bien, la causa está fuera de ella: el cambio es muy reciente, las marcas están en un comentario y no en la descripción, el video es un Short o el canal tiene un strike activo.',
+      tool: {
+        text: 'Pega tu descripción en el verificador de capítulos gratis y te dice qué regla falla y en qué línea.',
+        link: 'Revisar mis capítulos',
+      },
+      sections: [
+        {
+          heading: '1. La primera marca no es 0:00',
+          paragraphs: [
+            'YouTube solo arma los capítulos si la lista empieza justo al principio. Con un primer capítulo en 0:05 o 0:30 ya ignora la lista entera. Sirven 0:00, 00:00 y 0:00:00.',
+          ],
+          example: '0:00 Introducción\n1:24 Por qué importan los capítulos\n4:10 Cómo preparar el proyecto',
+          after: ['Si el video arranca con un adelanto, igual llama 0:00 al primer capítulo y ponle un nombre como "Introducción" o "Adelanto".'],
+        },
+        {
+          heading: '2. Menos de tres capítulos',
+          paragraphs: [
+            'Dos marcas no alcanzan. YouTube pide al menos tres, contando la de 0:00. Un video corto con solo dos temas igual puede tener tres capítulos: una introducción, los dos temas o un cierre.',
+          ],
+        },
+        {
+          heading: '3. Un capítulo de menos de 10 segundos',
+          paragraphs: [
+            'Cada capítulo tiene que durar al menos 10 segundos, también el último: desde su marca hasta el final del video. Un error de tipeo como 1:20 seguido de 1:25 crea un capítulo de 5 segundos y desactiva todos los capítulos del video.',
+          ],
+        },
+        {
+          heading: '4. Marcas desordenadas o mal escritas',
+          bullets: [
+            'Los tiempos tienen que ir en aumento: 0:00, 1:24, 4:10. Una sola línea fuera de lugar rompe la lista.',
+            'Usa dos puntos. 0.00, 1.24 o 4,10 parecen tiempos para una persona, pero YouTube no los lee.',
+            'Los segundos siempre llevan dos dígitos: 1:05, no 1:5.',
+            'En videos de más de una hora, agrega las horas: 1:02:15.',
+            'Una marca por línea. Dos capítulos en la misma línea cuentan como uno.',
+          ],
+        },
+        {
+          heading: '5. Las marcas están en un comentario y no en la descripción',
+          paragraphs: [
+            'Las marcas en un comentario fijado se vuelven enlaces, pero nunca crean capítulos en la barra de progreso. Solo cuenta la descripción. Copia la lista a la descripción en YouTube Studio y guarda.',
+          ],
+        },
+        {
+          heading: '6. El cambio es muy reciente',
+          paragraphs: [
+            'Los capítulos pueden tardar unos minutos en aparecer después de guardar, y la app puede seguir mostrando la versión anterior un rato. Vuelve a cargar el video, prueba en una ventana privada o en otro dispositivo antes de cambiar otra cosa.',
+          ],
+        },
+        {
+          heading: '7. El video es un Short o un directo en curso',
+          paragraphs: [
+            'Los Shorts no muestran capítulos en la barra de progreso. En un directo, agrega la lista cuando la transmisión termine y quede guardada como video normal.',
+          ],
+        },
+        {
+          heading: '8. El canal o el video no cumplen los requisitos',
+          paragraphs: ['Si la lista cumple todas las reglas y los capítulos siguen sin aparecer, puede que YouTube los haya desactivado:'],
+          bullets: [
+            'El canal tiene un strike activo por los Lineamientos de la Comunidad. Los capítulos vuelven cuando vence.',
+            'YouTube considera que el video no es apto para todo público.',
+          ],
+          after: ['En los dos casos no hay nada que cambiar en la lista.'],
+        },
+        {
+          heading: '¿Y los capítulos automáticos?',
+          paragraphs: [
+            'YouTube puede agregar capítulos por su cuenta si está activada la opción "Permitir capítulos automáticos", pero no todos los videos los reciben. Desactivarla no oculta tus capítulos: una lista válida en la descripción siempre tiene prioridad sobre los automáticos.',
+          ],
+        },
+        {
+          heading: 'Evita escribir la lista a mano',
+          paragraphs: [
+            'La mayoría de estos problemas vienen de escribir las marcas a mano. ChapterGen genera la lista desde tu archivo de video o audio: transcribe el audio, detecta dónde empieza cada tema y escribe los capítulos en formato YouTube, empezando en 0:00 y con cada capítulo de más de 10 segundos.',
+          ],
+        },
+      ],
+      cta: {
+        title: 'Capítulos que cumplen todas las reglas',
+        body: 'Sube un video o audio y obtén la lista de marcas de tiempo empezando en 0:00, lista para pegar.',
+        button: 'Probar gratis',
+      },
+      faq: [
+        {
+          question: '¿Por qué desaparecieron mis capítulos después de editar la descripción?',
+          answer:
+            'Seguramente la edición rompió una regla: al borrar una línea quedaron menos de tres capítulos, una línea nueva quedó desordenada o algún capítulo pasó a durar menos de 10 segundos. Pega la descripción en el verificador de capítulos para encontrar la línea.',
+        },
+        {
+          question: '¿Los capítulos funcionan en el celular?',
+          answer: 'Sí. Los capítulos aparecen en la app de YouTube para Android y iPhone y en la web, a partir de la misma lista en la descripción.',
+        },
+        {
+          question: '¿Tengo que desactivar los capítulos automáticos para usar los míos?',
+          answer: 'No. Los capítulos de la descripción reemplazan a los automáticos. La opción solo importa cuando la descripción no tiene una lista válida.',
+        },
+        {
+          question: '¿Un capítulo puede no tener título?',
+          answer: 'Ponle siempre un título a cada capítulo. Una marca de tiempo sin texto al lado no le sirve a quien mira y hace la lista más difícil de leer.',
+        },
+      ],
+    },
+  },
+  checker: {
+    meta: {
+      title: "Verificador de capítulos de YouTube: ¿por qué no aparecen? {'|'} ChapterGen",
+      description:
+        'Verificador gratis de capítulos de YouTube. Pega la descripción del video y comprueba si YouTube mostrará los capítulos: inicio en 0:00, al menos 3 capítulos, mínimo de 10 segundos, orden y formato.',
+    },
+    eyebrow: 'Herramienta gratis',
+    title: 'Verificador de capítulos de YouTube',
+    intro:
+      'Pega la descripción de tu video y comprueba si YouTube va a convertir las marcas de tiempo en capítulos. Revisa cada regla que aplica YouTube y te marca la línea exacta que falla. No se sube nada: la revisión se hace en tu navegador.',
+    tool: {
+      descriptionLabel: 'Descripción del video',
+      placeholder: '0:00 Introducción\n1:24 Por qué importan los capítulos\n4:10 Cómo preparar el proyecto\n...',
+      durationLabel: 'Duración del video (opcional)',
+      durationHint: 'Para revisar el último capítulo, por ej. 12:40',
+      durationInvalid: 'Escríbela como m:ss o h:mm:ss',
+      exampleButton: 'Probar con un ejemplo',
+      clear: 'Borrar',
+      example:
+        'En este video armo un estudio en casa con poco presupuesto.\n\n0:05 Introducción\n1:20 Cómo elegir el micrófono\n1:25 Soportes y brazos\n4.10 Iluminación barata\n7:45 Paneles acústicos\n6:30 Recorrido por el estudio terminado\n\nLista de equipos en el comentario fijado.',
+    },
+    result: {
+      none: 'No se encontraron marcas de tiempo. Cada capítulo necesita su propia línea con un tiempo como 0:00 o 1:24.',
+      ok: 'YouTube va a mostrar estos capítulos.',
+      problems: 'YouTube no va a mostrar estos capítulos: falla {count} regla. | YouTube no va a mostrar estos capítulos: fallan {count} reglas.',
+      time: 'Tiempo',
+      chapterTitle: 'Título',
+      length: 'Duración',
+      issue: 'Revisión',
+      fine: 'OK',
+      stillMissing: '¿El video sigue sin capítulos?',
+      stillMissingLink: 'Otras causas por las que no aparecen',
+    },
+    rules: {
+      startsAtZero: {
+        label: 'Empieza en 0:00',
+        fix: 'Cambia la primera marca a 0:00.',
+        explain: 'El primer capítulo tiene que empezar justo al principio: 0:00, 00:00 o 0:00:00.',
+      },
+      enoughChapters: {
+        label: 'Al menos 3 capítulos',
+        fix: 'Agrega capítulos hasta tener al menos tres, contando el de 0:00.',
+        explain: 'Dos marcas no alcanzan. YouTube pide tres o más.',
+      },
+      inOrder: {
+        label: 'Tiempos en orden ascendente',
+        fix: 'Ordena las líneas de menor a mayor y quita los tiempos repetidos.',
+        explain: 'Cada marca tiene que ser posterior a la anterior, sin repetidos.',
+      },
+      longEnough: {
+        label: 'Cada capítulo dura 10 segundos o más',
+        fix: 'Mueve o quita los capítulos marcados abajo.',
+        explain: 'También el último, medido hasta el final del video, y ninguna marca después del final.',
+      },
+      formatOk: {
+        label: 'Marcas que YouTube puede leer',
+        fix: 'Usa dos puntos y segundos de dos dígitos: 4:10, no 4.10 ni 4:1.',
+        explain: 'Dos puntos, nunca punto ni coma, segundos de dos dígitos y horas en videos de más de una hora (1:02:15).',
+      },
+    },
+    issues: {
+      badFormat: 'No es un tiempo válido',
+      dotted: 'Usa punto o coma: escríbelo con dos puntos',
+      noTitle: 'Sin título',
+      duplicate: 'Mismo tiempo que otro capítulo',
+      outOfOrder: 'Es anterior a la línea de arriba',
+      tooShort: 'Dura menos de 10 segundos',
+      pastEnd: 'Está después del final del video',
+    },
+    cta: {
+      title: '¿Cansado de escribir marcas de tiempo a mano?',
+      bodyBefore: 'Usa el',
+      linkText: 'generador de capítulos de YouTube de ChapterGen',
+      bodyAfter: 'y obtén la lista completa desde tu archivo de video, ya en formato YouTube.',
+      button: 'Generar capítulos gratis',
+    },
+    rulesSection: {
+      heading: 'Qué revisa YouTube antes de mostrar los capítulos',
+      intro: 'YouTube lee las marcas de tiempo de la descripción y solo las convierte en capítulos si se cumple todo esto:',
+    },
+    notes: {
+      heading: 'La lista está bien pero los capítulos no aparecen',
+      intro: 'Algunas causas están fuera de la descripción, así que ningún verificador puede verlas:',
+      items: [
+        'El cambio es reciente. Los capítulos pueden tardar unos minutos en aparecer después de guardar.',
+        'Las marcas están en un comentario. Solo la descripción crea capítulos.',
+        'El video es un Short. Los Shorts no muestran capítulos.',
+        'El canal tiene un strike activo por los Lineamientos de la Comunidad, o YouTube considera que el video no es apto para todo público.',
+      ],
+      guideLink: 'Lee la guía completa: no aparecen los capítulos en YouTube',
+    },
+    faq: [
+      {
+        question: '¿El verificador de capítulos es gratis?',
+        answer: 'Sí, sin registro y sin límite. La revisión se hace en tu navegador y la descripción no se envía a ningún lado.',
+      },
+      {
+        question: '¿Las marcas pueden ir en medio de la línea?',
+        answer:
+          'El verificador lee la primera marca de cada línea, esté donde esté. Igual, empezar cada línea con el tiempo es el formato más seguro, porque es el que documenta YouTube.',
+      },
+      {
+        question: '¿Por qué el último capítulo necesita la duración del video?',
+        answer:
+          'El último capítulo también tiene que durar 10 segundos, medidos hasta el final del video. Sin la duración el verificador no puede medirlo, así que revisa todos los demás.',
+      },
+      {
+        question: '¿El verificador puede escribir los capítulos por mí?',
+        answer:
+          'El verificador solo revisa una lista que ya tienes. Para generarla, sube el archivo de video o audio a ChapterGen y obtén capítulos con títulos en formato YouTube. Los primeros 2 videos son gratis.',
+      },
+    ],
   },
   pages: {
     updated: 'Última actualización: {date}',

@@ -86,6 +86,30 @@ export const routes: RouteRecordRaw[] = [
     meta: { locale: 'es', guide: 'addChapters' },
   },
   {
+    path: '/guides/youtube-chapters-not-showing',
+    name: 'guide-chaptersNotShowing',
+    component: () => import('./pages/GuidePage.vue'),
+    meta: { locale: 'en', guide: 'chaptersNotShowing' },
+  },
+  {
+    path: '/es/guias/capitulos-youtube-no-aparecen',
+    name: 'guide-chaptersNotShowing-es',
+    component: () => import('./pages/GuidePage.vue'),
+    meta: { locale: 'es', guide: 'chaptersNotShowing' },
+  },
+  {
+    path: '/youtube-chapters-checker',
+    name: 'checker',
+    component: () => import('./pages/ChaptersCheckerPage.vue'),
+    meta: { locale: 'en' },
+  },
+  {
+    path: '/es/verificador-capitulos-youtube',
+    name: 'checker-es',
+    component: () => import('./pages/ChaptersCheckerPage.vue'),
+    meta: { locale: 'es' },
+  },
+  {
     path: '/about',
     name: 'about',
     component: () => import('./pages/ProsePage.vue'),
